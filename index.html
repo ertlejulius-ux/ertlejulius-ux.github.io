@@ -346,17 +346,40 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 @keyframes abIn { from { opacity: 0; transform: translateY(4px); } }
 @media print { .ab * { opacity: 1 !important; } .ab-layer, .ab-hud { display: none !important; } }
 </style>
+<style>
+/* Concise layout + interactive extras */
+.hero { min-height: calc(100svh - 4.4rem); display: flex; align-items: center; }
+.hero .wrap { width: 100%; gap: 2.2rem; }
+.hero h1 { font-size: clamp(2.6rem, 8.6vw, 8rem); max-width: 13ch; }
+.scrollhint { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); white-space: nowrap; transition: opacity .4s; animation: hint 2s ease-in-out infinite; }
+.scrollhint.gone { opacity: 0; }
+@keyframes hint { 50% { translate: 0 6px; } }
+.svc h3 { font-size: clamp(1.3rem, 2.2vw, 1.75rem); }
+.services .svc { grid-template-rows: auto auto 1fr; min-height: 15rem; }
+.svc.edu .glyph { color: var(--brass); }
+.reasons.stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) { .reasons.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats .reason { padding: 1.5rem 1.3rem; }
+.stats .n { font-size: clamp(2rem, 3.1vw, 3rem); white-space: nowrap; }
+.stats p { font-size: .9rem; }
+.tilt { position: relative; transition: transform .5s cubic-bezier(.2,.8,.2,1), background .25s; }
+.tilt.hot { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .08s linear, background .25s; z-index: 2; }
+.tilt::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brass) 20%, transparent), transparent 70%); opacity: 0; transition: opacity .3s; }
+.tilt.hot::after { opacity: 1; }
+.chip { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; }
+.chip.held { cursor: grabbing; z-index: 5; box-shadow: 0 14px 28px -14px rgba(0,0,0,.45); border-color: var(--ink); }
+.btn, .nav-cta { transition: background .2s, color .2s, border-color .2s, transform .2s, translate .35s cubic-bezier(.2,.8,.2,1); }
+@media (max-height: 500px) and (orientation: landscape) { .hero { min-height: 0; } .scrollhint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scrollhint { animation: none; } .tilt { transform: none !important; } }
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Main"><div class="wrap">
   <a class="mark" href="#top"><i aria-hidden="true"></i>Julius Ertle</a>
   <div class="navr">
     <ul>
-      <li><a href="#bildung"><span data-l="de">Bildung</span><span data-l="en">Education</span></a></li>
-      <li><a href="#kmu"><span data-l="de">KMU</span><span data-l="en">SMEs</span></a></li>
-      <li><a href="#warum"><span data-l="de">Warum ich</span><span data-l="en">Why me</span></a></li>
+      <li><a href="#angebot"><span data-l="de">Angebot</span><span data-l="en">Services</span></a></li>
       <li><a href="#ueber"><span data-l="de">Über mich</span><span data-l="en">About</span></a></li>
-      <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Sprache / Language">
       <button type="button" id="btn-de" aria-pressed="true">DE</button>
@@ -369,331 +392,70 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 <header class="hero" id="top">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
-    <span class="label veil" data-l="de">KI-Berater · Co-Founder InnoSchool · Wien &amp; Graz</span>
-    <span class="label veil" data-l="en">AI consultant · Co-founder of InnoSchool · Vienna &amp; Graz</span>
+    <span class="label veil" data-l="de">KI-Berater · Wien &amp; Graz</span>
+    <span class="label veil" data-l="en">AI consultant · Vienna &amp; Graz</span>
     <div class="headline">
       <h1 data-l="de">Künstliche Intelligenz, die <u>wirklich</u> <em>Sinn</em> macht.</h1>
       <h1 data-l="en">Artificial intelligence that <u>really</u> <em>makes sense</em>.</h1>
-      <span class="sub veil" data-l="de">In Bildung und KMU.</span><span class="sub veil" data-l="en">In education and SMEs.</span>
+      <span class="sub veil" data-l="de">Für Schulen und KMU.</span><span class="sub veil" data-l="en">For schools and SMEs.</span>
     </div>
-    <p class="lede veil" data-l="de">Ich helfe Schulen und Unternehmen, KI verantwortungsvoll und mit echtem Nutzen einzusetzen. Verständlich erklärt, ethisch durchdacht und so umgesetzt, dass es auch in einem Jahr noch läuft.</p>
-    <p class="lede veil" data-l="en">I help schools and businesses use AI responsibly and to real effect. Clearly explained, ethically thought through, and built so it still works a year from now.</p>
     <div class="ctas">
       <a class="btn primary" href="#kontakt"><span data-l="de">Kostenloses Erstgespräch</span><span data-l="en">Free intro call</span> <span aria-hidden="true">→</span></a>
-      <span class="hint veil" data-l="de">30 Minuten, unverbindlich.</span><span class="hint veil" data-l="en">30 minutes, no strings attached.</span>
-    </div>
-    <div class="tracks">
-      <a class="track edu" href="#bildung">
-        <span class="label" data-l="de">Für Schulen &amp; Bildung</span><span class="label" data-l="en">For schools &amp; education</span>
-        <b data-l="de">KI-Workshops, KI-Didaktik und Innovations-Coaching</b><b data-l="en">AI workshops, AI didactics and innovation coaching</b>
-        <span class="go" aria-hidden="true">↓</span>
-      </a>
-      <a class="track sme" href="#kmu">
-        <span class="label" data-l="de">Für KMU</span><span class="label" data-l="en">For SMEs</span>
-        <b data-l="de">Kostenlose Use-Case-Studie, dann Automatisierung</b><b data-l="en">Free use case study, then automation</b>
-        <span class="go" aria-hidden="true">↓</span>
-      </a>
-    </div>
-    <div class="meta">
-      <div class="veil"><b>~100</b><span class="label" data-l="de">Workshops pro Jahr</span><span class="label" data-l="en">Workshops per year</span></div>
-      <div class="veil"><b>15</b><span class="label" data-l="de">Mitglieder InnoSchool</span><span class="label" data-l="en">InnoSchool members</span></div>
-      <div class="veil"><b>3</b><span class="label" data-l="de">Bundesländer</span><span class="label" data-l="en">Austrian states</span></div>
-      <div class="veil"><b>0 €</b><span class="label" data-l="de">für Ihre Use-Case-Studie</span><span class="label" data-l="en">for your use case study</span></div>
     </div>
   </div>
+  <span class="scrollhint label" aria-hidden="true"><span data-l="de">Scrollen · die Agenten bauen</span><span data-l="en">Scroll · the agents build</span> ↓</span>
 </header>
 
-<div class="trust"><div class="wrap">
-  <span class="label" data-l="de">Erfahrung aus</span><span class="label" data-l="en">Experience from</span>
-  <span class="org">InnoSchool</span>
-  <span class="org">FH Campus 02</span>
-  <span class="org" data-l="de">Universität Graz</span><span class="org" data-l="en">University of Graz</span>
-  <span class="org">GoldenMind</span>
-  <span class="org">UniCredit Bank Austria</span>
-</div></div>
-
-<section class="band" id="vision"><div class="wrap">
-  <div class="side"><span class="label">Vision</span></div>
-  <div class="vision-grid">
-    <div class="stack">
-      <h2 data-l="de">KI im Bildungssystem und in KMU. <em>Sinnvoll und nachhaltig.</em></h2>
-      <h2 data-l="en">AI in education and SMEs. <em>Useful and sustainable.</em></h2>
-      <p data-l="de">Ich bin Julius Ertle, Co-Founder und Innovation Coach von InnoSchool an der FH Campus 02 in Graz und dort verantwortlich für das Thema KI. Seit 2025 haben wir InnoSchool von 2 auf 15 Mitglieder und von 3 auf rund 100 Workshops im Jahr ausgebaut, inzwischen in drei Bundesländern.</p>
-      <p data-l="en">I'm Julius Ertle, co-founder and innovation coach of InnoSchool at FH Campus 02 in Graz, where I'm responsible for AI. Since 2025 we've grown InnoSchool from 2 to 15 members and from 3 to around 100 workshops a year, now across three Austrian states.</p>
-      <p data-l="de">Dabei sehe ich jeden Tag, wie groß die Lücke ist zwischen dem, was KI heute kann, und dem, was in Klassenzimmern und Betrieben tatsächlich ankommt. Diese Lücke möchte ich schließen, mit Lösungen, die verstanden und verantwortungsvoll eingesetzt werden, und mit dem Anspruch, dass Österreich und Europa dabei technologisch souverän bleiben.</p>
-      <p data-l="en">That work shows me every day how wide the gap is between what AI can do and what actually reaches classrooms and businesses. I want to close that gap with solutions people understand and use responsibly, and with the goal that Austria and Europe stay technologically sovereign along the way.</p>
-      <p class="quote" data-l="de">Technik allein reicht nicht. KI wirkt erst, wenn Menschen sie verstehen, ihr vertrauen und sie verantwortungsvoll einsetzen.</p>
-      <p class="quote" data-l="en">Technology alone isn't enough. AI only works when people understand it, trust it and use it responsibly.</p>
-    </div>
-    <ul class="facts">
-      <li><span data-l="de">Rolle</span><span data-l="en">Role</span><span data-l="de">Co-Founder, KI-Verantwortlicher InnoSchool</span><span data-l="en">Co-founder, AI lead at InnoSchool</span></li>
-      <li><span data-l="de">Fokus</span><span data-l="en">Focus</span><span data-l="de">KI in Bildung und KMU</span><span data-l="en">AI in education and SMEs</span></li>
-      <li><span data-l="de">Schwerpunkte</span><span data-l="en">Specialties</span><span data-l="de">KI-Ethik, KI-Didaktik</span><span data-l="en">AI ethics, AI didactics</span></li>
-      <li><span data-l="de">Modelle</span><span data-l="en">Models</span><span>Claude, ChatGPT (Codex), Gemini</span></li>
-      <li><span data-l="de">Technik</span><span data-l="en">Tech</span><span data-l="de">KI-Workflows, Python</span><span data-l="en">AI workflows, Python</span></li>
-      <li><span data-l="de">Standorte</span><span data-l="en">Based in</span><span data-l="de">Wien und Graz</span><span data-l="en">Vienna and Graz</span></li>
-      <li><span data-l="de">Sprachen</span><span data-l="en">Languages</span><span data-l="de">Deutsch, Englisch</span><span data-l="en">German, English</span></li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="band alt" id="warum"><div class="wrap">
-  <div class="side"><span class="label" data-l="de">Warum ich</span><span class="label" data-l="en">Why me</span></div>
+<section class="band" id="angebot"><div class="wrap">
+  <div class="side"><span class="label" data-l="de">Angebot</span><span class="label" data-l="en">Services</span></div>
   <div class="stack">
-    <h2 data-l="de">Vier Gründe, warum <em>Zusammenarbeit</em> mit mir funktioniert.</h2>
-    <h2 data-l="en">Four reasons <em>working with me</em> works.</h2>
-    <div class="reasons">
-      <div class="reason"><span class="n">~100</span>
-        <h3 data-l="de">Erprobt in der Praxis</h3><h3 data-l="en">Proven in practice</h3>
-        <p data-l="de">Rund 100 Workshops im Jahr mit InnoSchool. Ich weiß, wie man komplexe Themen so vermittelt, dass sie hängen bleiben, egal ob vor Schüler:innen oder Geschäftsführung.</p>
-        <p data-l="en">Around 100 workshops a year with InnoSchool. I know how to explain complex topics so they stick, whether to students or to management.</p></div>
-      <div class="reason"><span class="n">LLM</span>
-        <h3 data-l="de">Technik wirklich verstanden</h3><h3 data-l="en">Technology truly understood</h3>
-        <p data-l="de">Meine wissenschaftliche Arbeit behandelt Aufbau, Funktionsweise und Forschungstrends großer Sprachmodelle. Ich erkläre nicht nur Tools, sondern was dahinter passiert.</p>
-        <p data-l="en">My academic paper covers the architecture, inner workings and research trends of large language models. I don't just explain tools, I explain what happens underneath.</p></div>
-      <div class="reason"><span class="n">§</span>
-        <h3 data-l="de">Ethik und Recht mitgedacht</h3><h3 data-l="en">Ethics and law built in</h3>
-        <p data-l="de">Micro-Degree „AI and Society“ und Studium im Wirtschaftsrecht an der Universität Graz. Fragen zu Verantwortung, Datenschutz und EU AI Act gehören bei mir von Anfang an dazu.</p>
-        <p data-l="en">Micro-degree “AI and Society” and studies in business law at the University of Graz. Responsibility, data protection and the EU AI Act are part of the conversation from day one.</p></div>
-      <div class="reason"><span class="n">3+</span>
-        <h3 data-l="de">Unabhängig von Anbietern</h3><h3 data-l="en">Vendor-independent</h3>
-        <p data-l="de">Ich arbeite mit Claude, ChatGPT (Codex), Gemini und weiteren Modellen und empfehle das, was für Sie passt, nicht das, was gerade im Trend liegt.</p>
-        <p data-l="en">I work with Claude, ChatGPT (Codex), Gemini and other models, and recommend what fits you, not whatever is trending.</p></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="band edu-band" id="bildung"><div class="wrap">
-  <div class="side"><span class="label tone-edu" data-l="de">Bildung</span><span class="label tone-edu" data-l="en">Education</span></div>
-  <div class="stack">
-    <h2 data-l="de">Für Schulen und Hochschulen: <em>KI verstehen, nicht nur benutzen.</em></h2>
-    <h2 data-l="en">For schools and universities: <em>understand AI, don't just use it.</em></h2>
-    <p class="intro" data-l="de">Mit InnoSchool halten wir rund 100 Workshops, Coachings und Pitch-Trainings im Jahr für Junior Companies und Schulprojekte. Diese Erfahrung verbinde ich mit KI-Ethik und KI-Didaktik zu Workshops, die zu Ihrer Schule passen.</p>
-    <p class="intro" data-l="en">With InnoSchool we run around 100 workshops, coaching sessions and pitch trainings a year for Junior Companies and school projects. I combine that experience with AI ethics and AI didactics in workshops tailored to your school.</p>
+    <h2 data-l="de">Zwei Wege zu <em>sinnvoller KI.</em></h2>
+    <h2 data-l="en">Two ways to <em>useful AI.</em></h2>
     <div class="services">
-      <article class="svc">
+      <article class="svc edu tilt">
         <div class="top">
           <svg class="glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l13-6 13 6-13 6z"/><path d="M8 13.5v6c0 2 3.6 4 8 4s8-2 8-4v-6"/><path d="M29 11v8"/></svg>
-          <span class="tag req" data-l="de">Auf Anfrage</span><span class="tag req" data-l="en">On request</span>
+          <span class="tag req" data-l="de">Schulen</span><span class="tag req" data-l="en">Schools</span>
         </div>
-        <h3 data-l="de">KI-Workshops für Schüler:innen</h3><h3 data-l="en">AI workshops for students</h3>
-        <p data-l="de">Interaktiv, praxisnah und auf die Schulstufe abgestimmt.</p>
-        <p data-l="en">Interactive, hands-on and matched to the age group.</p>
-        <ul data-l="de"><li>Wie funktionieren Sprachmodelle eigentlich?</li><li>Wo liegen Grenzen, Fehler und Risiken?</li><li>KI kritisch und kreativ fürs Lernen nutzen</li></ul>
-        <ul data-l="en"><li>How do language models actually work?</li><li>Where are the limits, errors and risks?</li><li>Using AI critically and creatively for learning</li></ul>
-        <span class="out" data-l="de">Format: <span class="ph">halbtags / ganztags, vor Ort</span></span><span class="out" data-l="en">Format: <span class="ph">half or full day, on site</span></span>
+        <h3 data-l="de">KI-Workshops &amp; KI-Didaktik</h3><h3 data-l="en">AI workshops &amp; didactics</h3>
+        <p data-l="de">Für Schüler:innen und Lehrkräfte. Verstehen statt nur benutzen.</p>
+        <p data-l="en">For students and teachers. Understand it, don't just use it.</p>
       </article>
-      <article class="svc">
+      <article class="svc tilt">
         <div class="top">
-          <svg class="glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="12" r="4"/><circle cx="22" cy="12" r="4"/><path d="M3 26c1-4 4-6 7-6s6 2 7 6M15 26c1-4 4-6 7-6s6 2 7 6"/></svg>
-          <span class="tag req" data-l="de">Auf Anfrage</span><span class="tag req" data-l="en">On request</span>
-        </div>
-        <h3 data-l="de">KI-Didaktik für Lehrkräfte</h3><h3 data-l="en">AI didactics for teachers</h3>
-        <p data-l="de">Wie Lehrkräfte KI sinnvoll in Vorbereitung und Unterricht einsetzen.</p>
-        <p data-l="en">How teachers can use AI well in lesson planning and teaching.</p>
-        <ul data-l="de"><li>Didaktische Konzepte und konkrete Unterrichtsbeispiele</li><li>Ethische Leitlinien und klare Regeln für die Klasse</li><li>Datenschutz und rechtlicher Rahmen</li></ul>
-        <ul data-l="en"><li>Teaching concepts and concrete classroom examples</li><li>Ethical guidelines and clear class rules</li><li>Data protection and the legal framework</li></ul>
-        <span class="out" data-l="de">Ergebnis: Workshop + Leitfaden</span><span class="out" data-l="en">Output: workshop + guide</span>
-      </article>
-      <article class="svc wide">
-        <div class="top">
-          <svg class="glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 4v6M16 22v6M4 16h6M22 16h6"/><circle cx="16" cy="16" r="5"/></svg>
-          <span class="tag req" data-l="de">Auf Anfrage</span><span class="tag req" data-l="en">On request</span>
-        </div>
-        <h3 data-l="de">Innovations-Coaching und Pitch-Training</h3><h3 data-l="en">Innovation coaching and pitch training</h3>
-        <p data-l="de">Begleitung für Junior Companies und Schulprojekte: von der Idee über das Geschäftsmodell bis zum überzeugenden Pitch, auf Wunsch mit KI als Werkzeug für Recherche, Prototypen und Präsentation.</p>
-        <p data-l="en">Support for Junior Companies and school projects: from idea to business model to a convincing pitch, with AI as a tool for research, prototyping and presenting if you like.</p>
-        <span class="out" data-l="de">Erprobt in rund 100 Workshops pro Jahr bei InnoSchool</span><span class="out" data-l="en">Proven in around 100 workshops a year at InnoSchool</span>
-      </article>
-    </div>
-    <div class="chips" aria-label="Modelle">
-      <span class="label" style="align-self:center" data-l="de">Workshops zu</span><span class="label" style="align-self:center" data-l="en">Workshops on</span>
-      <span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Codex</span><span class="chip">Gemini</span><span class="chip" data-l="de">und weiteren</span><span class="chip" data-l="en">and more</span>
-    </div>
-  </div>
-</div></section>
-
-<section class="band alt" id="kmu"><div class="wrap">
-  <div class="side"><span class="label tone-sme" data-l="de">KMU</span><span class="label tone-sme" data-l="en">SMEs</span></div>
-  <div class="stack">
-    <h2 data-l="de">Für kleine und mittlere Unternehmen: <em>erst verstehen, dann umsetzen.</em></h2>
-    <h2 data-l="en">For small and mid-sized businesses: <em>understand first, then build.</em></h2>
-    <div class="price-note">
-      <span><span class="tag free" data-l="de">Kostenlos</span><span class="tag free" data-l="en">Free</span></span>
-      <span data-l="de">Erstgespräch und Use-Case-Studie kosten nichts.</span><span data-l="en">The first call and the use case study cost nothing.</span>
-      <span><span class="tag req" data-l="de">Auf Anfrage</span><span class="tag req" data-l="en">On request</span></span>
-      <span data-l="de">Bezahlt wird erst, wenn wir ein Projekt umsetzen.</span><span data-l="en">You only pay once we build a project.</span>
-    </div>
-    <div class="services">
-      <article class="svc">
-        <div class="top">
-          <svg class="glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
+          <svg class="glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/></svg>
           <span class="tag free" data-l="de">Kostenlos</span><span class="tag free" data-l="en">Free</span>
         </div>
-        <h3 data-l="de">Use-Case-Studie</h3><h3 data-l="en">Use case study</h3>
-        <p data-l="de">Ich analysiere Ihre Abläufe und zeige, wo KI und Automatisierung konkret Zeit sparen, mit Aufwand, Nutzen und Risiken auf einen Blick. Sie behalten das Ergebnis, auch wenn wir danach nicht weiterarbeiten.</p>
-        <p data-l="en">I analyse your workflows and show exactly where AI and automation save time, with effort, benefit and risks at a glance. The results are yours to keep, even if we don't continue.</p>
-        <span class="out" data-l="de">Ergebnis: priorisierte Use Cases</span><span class="out" data-l="en">Output: prioritised use cases</span>
-      </article>
-      <article class="svc">
-        <div class="top">
-          <svg class="glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 22l8-8 6 6 10-12"/><path d="M22 8h6v6"/></svg>
-          <span class="tag req" data-l="de">Auf Anfrage</span><span class="tag req" data-l="en">On request</span>
-        </div>
-        <h3 data-l="de">Automatisierung und Umsetzung</h3><h3 data-l="en">Automation and implementation</h3>
-        <p data-l="de">Aus dem besten Use Case wird eine laufende Lösung, angebunden an Ihre Tools, datenschutzkonform und mit Schulung für Ihr Team.</p>
-        <p data-l="en">The strongest use case becomes a working system, connected to your tools, privacy-compliant and with training for your team.</p>
-        <span class="out" data-l="de">Ergebnis: laufende Lösung + Übergabe</span><span class="out" data-l="en">Output: running system + handover</span>
+        <h3 data-l="de">Use-Case-Studie für KMU</h3><h3 data-l="en">Use case study for SMEs</h3>
+        <p data-l="de">Ich zeige, wo KI Ihnen Zeit spart. Bezahlt wird erst die Umsetzung.</p>
+        <p data-l="en">I show where AI saves you time. You only pay for the build.</p>
       </article>
     </div>
-    <span class="sub-h" data-l="de">Typische Use Cases</span><span class="sub-h" data-l="en">Typical use cases</span>
-    <div class="usecases">
-      <div class="uc"><b data-l="de">E-Mails und Anfragen</b><b data-l="en">Email and enquiries</b><span data-l="de">Vorsortieren, zusammenfassen, Antwortentwürfe</span><span data-l="en">Triage, summaries, draft replies</span></div>
-      <div class="uc"><b data-l="de">Dokumente</b><b data-l="en">Documents</b><span data-l="de">Rechnungen, Verträge, Formulare auslesen</span><span data-l="en">Extracting invoices, contracts, forms</span></div>
-      <div class="uc"><b data-l="de">Content und Social Media</b><b data-l="en">Content and social media</b><span data-l="de">Texte, Posts und Newsletter schneller erstellen</span><span data-l="en">Faster copy, posts and newsletters</span></div>
-      <div class="uc"><b data-l="de">Internes Wissen</b><b data-l="en">Internal knowledge</b><span data-l="de">Ein Assistent, der Ihre Unterlagen kennt</span><span data-l="en">An assistant that knows your documents</span></div>
-      <div class="uc"><b data-l="de">Angebote und Berichte</b><b data-l="en">Proposals and reports</b><span data-l="de">Erste Entwürfe aus Notizen und Daten</span><span data-l="en">First drafts from notes and data</span></div>
-      <div class="uc"><b data-l="de">Team-Schulung</b><b data-l="en">Team training</b><span data-l="de">KI-Tools im Alltag sicher nutzen</span><span data-l="en">Using AI tools safely day to day</span></div>
-    </div>
-    <span class="sub-h" data-l="de">So läuft es ab</span><span class="sub-h" data-l="en">How it works</span>
-    <ol class="steps">
-      <li><h3 data-l="de">Gespräch</h3><h3 data-l="en">Call</h3>
-        <span class="tag free" data-l="de">Kostenlos</span><span class="tag free" data-l="en">Free</span>
-        <p data-l="de">30 Minuten zu Ihren Abläufen, Zielen und Fragen.</p><p data-l="en">30 minutes on your workflows, goals and questions.</p></li>
-      <li><h3 data-l="de">Use-Case-Studie</h3><h3 data-l="en">Use case study</h3>
-        <span class="tag free" data-l="de">Kostenlos</span><span class="tag free" data-l="en">Free</span>
-        <p data-l="de">Ich zeige, wo KI wirklich hilft, und was die Umsetzung kosten würde.</p><p data-l="en">I show where AI really helps, and what building it would cost.</p></li>
-      <li class="paid"><h3 data-l="de">Umsetzung</h3><h3 data-l="en">Build</h3>
-        <span class="tag req" data-l="de">Auf Anfrage</span><span class="tag req" data-l="en">On request</span>
-        <p data-l="de">Nur wenn Sie überzeugt sind: Ich baue die Lösung mit Ihren echten Daten.</p><p data-l="en">Only if you're convinced: I build the solution with your real data.</p></li>
-      <li class="paid"><h3 data-l="de">Übergabe</h3><h3 data-l="en">Handover</h3>
-        <span class="tag req" data-l="de">Inklusive</span><span class="tag req" data-l="en">Included</span>
-        <p data-l="de">Dokumentation und Schulung, damit Ihr Team selbstständig weiterarbeitet.</p><p data-l="en">Documentation and training so your team can carry on independently.</p></li>
-    </ol>
   </div>
 </div></section>
 
-<section class="band" id="souveraenitaet"><div class="wrap">
-  <div class="side"><span class="label" data-l="de">Engagement</span><span class="label" data-l="en">Commitment</span></div>
+<section class="band alt" id="zahlen"><div class="wrap">
+  <div class="side"><span class="label" data-l="de">In Zahlen</span><span class="label" data-l="en">In numbers</span></div>
   <div class="stack">
-    <h2 data-l="de">KI-Souveränität für <em>Österreich und die EU.</em></h2>
-    <h2 data-l="en">AI sovereignty for <em>Austria and the EU.</em></h2>
-    <p class="intro" data-l="de">Europa sollte bei KI nicht nur Anwender sein. Ich arbeite gerne an Projekten mit, die unsere Unabhängigkeit stärken: offene und europäische Modelle, vertrauenswürdige Infrastruktur und verantwortungsvoller Einsatz im öffentlichen Bereich, im Einklang mit dem EU AI Act.</p>
-    <p class="intro" data-l="en">Europe shouldn't only be a user of AI. I'd like to contribute to projects that strengthen our independence: open and European models, trustworthy infrastructure and responsible use in the public sector, in line with the EU AI Act.</p>
-    <p data-l="de">Initiativen, Forschungsgruppen und öffentliche Einrichtungen können mich jederzeit ansprechen.</p>
-    <p data-l="en">Initiatives, research groups and public bodies are welcome to get in touch.</p>
+    <div class="reasons stats">
+      <div class="reason tilt"><span class="n">~100</span><p data-l="de">Workshops pro Jahr</p><p data-l="en">workshops a year</p></div>
+      <div class="reason tilt"><span class="n">15</span><p data-l="de">Mitglieder InnoSchool</p><p data-l="en">InnoSchool members</p></div>
+      <div class="reason tilt"><span class="n">3</span><p data-l="de">Bundesländer</p><p data-l="en">Austrian states</p></div>
+      <div class="reason tilt"><span class="n">0 €</span><p data-l="de">für Ihre Use-Case-Studie</p><p data-l="en">for your use case study</p></div>
+    </div>
   </div>
 </div></section>
 
-<section class="band alt" id="ueber"><div class="wrap">
+<section class="band" id="ueber"><div class="wrap">
   <div class="side"><span class="label" data-l="de">Über mich</span><span class="label" data-l="en">About</span></div>
   <div class="stack">
-    <h2 data-l="de">Werdegang und Ausbildung.</h2>
-    <h2 data-l="en">Experience and education.</h2>
-    <span class="sub-h" data-l="de">Erfahrung</span><span class="sub-h" data-l="en">Experience</span>
-    <div class="work">
-      <article class="case">
-        <span class="when" data-l="de">2025 – heute</span><span class="when" data-l="en">2025 – today</span>
-        <div><h3>Co-Founder &amp; Innovation Coach</h3><div class="org">InnoSchool · FH Campus 02, Graz</div>
-          <p data-l="de">Aufbau und strategische Leitung der Initiative, verantwortlich für KI. Team von 2 auf 15 Mitglieder, Ausweitung auf drei Bundesländer. Konzeption und Durchführung von Workshops, Coachings und Pitch-Trainings für Junior Companies und Schulprojekte.</p>
-          <p data-l="en">Built and lead the initiative, responsible for AI. Grew the team from 2 to 15 members and expanded to three Austrian states. Design and delivery of workshops, coaching and pitch trainings for Junior Companies and school projects.</p></div>
-        <span class="kpi">~100<small data-l="de">Workshops pro Jahr</small><small data-l="en">workshops per year</small></span>
-      </article>
-      <article class="case">
-        <span class="when">2026</span>
-        <div><h3 data-l="de">Assistenz Administration, Social Media &amp; AI Workflows</h3><h3 data-l="en">Assistant, administration, social media &amp; AI workflows</h3><div class="org">Mindful Innovation @ GoldenMind, Graz</div>
-          <p data-l="de">Einsatz von KI-Tools, um Content- und Organisationsaufgaben effizienter zu erledigen, und Unterstützung digitaler Arbeitsabläufe.</p>
-          <p data-l="en">Using AI tools to handle content and organisational tasks more efficiently, and supporting digital workflows.</p></div>
-        <span class="kpi b" data-l="de">KI im Alltag</span><span class="kpi b" data-l="en">AI at work</span>
-      </article>
-      <article class="case">
-        <span class="when">2023</span>
-        <div><h3 data-l="de">Praktikum Customer Service</h3><h3 data-l="en">Customer service internship</h3><div class="org">UniCredit Bank Austria, Villach</div>
-          <p data-l="de">Kundenberatung und Einführung von Kund:innen in digitale Banking-Lösungen, CRM-Pflege.</p>
-          <p data-l="en">Advising customers and introducing them to digital banking, CRM maintenance.</p></div>
-        <span class="kpi" data-l="de">Digital</span><span class="kpi" data-l="en">Digital</span>
-      </article>
-      <article class="case">
-        <span class="when">2022</span>
-        <div><h3 data-l="de">Praktikum Public Relations</h3><h3 data-l="en">Public relations internship</h3><div class="org">SPD-Landesverband Niedersachsen, Hannover</div>
-          <p data-l="de">Mitorganisation von Veranstaltungen und Kampagnen, Content-Erstellung und Medienanalyse.</p>
-          <p data-l="en">Co-organising events and campaigns, content creation and media analysis.</p></div>
-        <span class="kpi b">PR</span>
-      </article>
-    </div>
-    <span class="sub-h" data-l="de">Ausbildung und Forschung</span><span class="sub-h" data-l="en">Education and research</span>
-    <div class="work">
-      <article class="case">
-        <span class="when">2026</span>
-        <div><h3 data-l="de">Wissenschaftliche Arbeit</h3><h3 data-l="en">Academic paper</h3>
-          <div class="org paper">„Large Language Models: Technischer Aufbau, Funktionsweise und aktuelle Forschungstrends“</div>
-          <p data-l="de">Wie große Sprachmodelle aufgebaut sind, wie sie Texte erzeugen und wohin sich die Forschung gerade bewegt.</p>
-          <p data-l="en">How large language models are built, how they generate text, and where research is heading.</p></div>
-        <span class="kpi b">LLMs</span>
-      </article>
-      <article class="case">
-        <span class="when">2025 – 2026</span>
-        <div><h3>Micro-Degree „AI and Society“</h3><div class="org" data-l="de">Universität Graz · 16 ECTS</div><div class="org" data-l="en">University of Graz · 16 ECTS</div>
-          <p data-l="de">Technische Grundlagen der KI sowie ihre ethischen, rechtlichen, wirtschaftlichen und didaktischen Aspekte, abgeschlossen mit einem interdisziplinären Praxisprojekt.</p>
-          <p data-l="en">Technical foundations of AI and its ethical, legal, economic and educational aspects, completed with an interdisciplinary practical project.</p></div>
-        <span class="kpi" data-l="de">Abgeschlossen</span><span class="kpi" data-l="en">Completed</span>
-      </article>
-      <article class="case">
-        <span class="when" data-l="de">2024 – heute</span><span class="when" data-l="en">2024 – today</span>
-        <div><h3>BSc Wirtschaftsingenieurwesen</h3><div class="org">FH Campus 02, Graz · Innovationsmanagement</div>
-          <p data-l="de">Technik, Wirtschaft und Innovationsmanagement: Geschäftsmodelle, Projektmanagement und strategische Innovation.</p>
-          <p data-l="en">Engineering, business and innovation management: business models, project management and strategic innovation.</p></div>
-        <span class="kpi" data-l="de">Laufend</span><span class="kpi" data-l="en">Ongoing</span>
-      </article>
-      <article class="case">
-        <span class="when">2025 – 2026</span>
-        <div><h3 data-l="de">Studium Wirtschaftsrecht</h3><h3 data-l="en">Business law studies</h3><div class="org" data-l="de">Universität Graz · Gesellschaft im Digitalen Wandel</div><div class="org" data-l="en">University of Graz · Society in Digital Transformation</div>
-          <p data-l="de">Grundlagen im Wirtschafts- und Digitalrecht, die mir helfen, KI-Projekte auch rechtlich mitzudenken.</p>
-          <p data-l="en">Foundations in business and digital law that help me think through AI projects legally as well.</p></div>
-        <span class="kpi b">§</span>
-      </article>
-      <article class="case">
-        <span class="when">2019 – 2024</span>
-        <div><h3 data-l="de">Matura, Kommunikations- und Mediendesign</h3><h3 data-l="en">School diploma, communication and media design</h3><div class="org">CHS Villach</div>
-          <p data-l="de">Gestaltung und Kommunikation, die Basis dafür, Inhalte klar und ansprechend aufzubereiten.</p>
-          <p data-l="en">Design and communication, the basis for presenting content clearly and engagingly.</p></div>
-        <span class="kpi" data-l="de">Design</span><span class="kpi" data-l="en">Design</span>
-      </article>
-    </div>
-    <span class="sub-h">Engagement</span>
-    <div class="work">
-      <article class="case">
-        <span class="when" data-l="de">2025 – heute</span><span class="when" data-l="en">2025 – today</span>
-        <div><h3>Youth Associate</h3><div class="org">Amnesty International</div>
-          <p data-l="de">Einsatz für Menschenrechte, ein Grund, warum mir der verantwortungsvolle Umgang mit KI so wichtig ist.</p>
-          <p data-l="en">Working for human rights, one reason responsible AI matters so much to me.</p></div>
-        <span class="kpi b" data-l="de">Ethik</span><span class="kpi b" data-l="en">Ethics</span>
-      </article>
-    </div>
-  </div>
-</div></section>
-
-<section class="band" id="faq"><div class="wrap">
-  <div class="side"><span class="label">FAQ</span></div>
-  <div class="stack">
-    <h2 data-l="de">Häufige Fragen.</h2>
-    <h2 data-l="en">Common questions.</h2>
-    <div class="faq">
-      <details><summary data-l="de">Ist die Use-Case-Studie wirklich kostenlos?</summary><summary data-l="en">Is the use case study really free?</summary>
-        <p data-l="de">Ja. Erstgespräch und Use-Case-Studie kosten nichts und verpflichten zu nichts. Kosten entstehen erst, wenn Sie sich entscheiden, ein Projekt mit mir umzusetzen. Den Preis dafür erfahren Sie vorher.</p>
-        <p data-l="en">Yes. The first call and the use case study cost nothing and commit you to nothing. Costs only arise if you decide to build a project with me, and you'll know the price beforehand.</p></details>
-      <details><summary data-l="de">Wir haben noch keine Erfahrung mit KI. Ist das ein Problem?</summary><summary data-l="en">We have no AI experience yet. Is that a problem?</summary>
-        <p data-l="de">Im Gegenteil, genau dafür bin ich da. Ich starte bei Ihren Abläufen, nicht bei der Technik, und erkläre alles so, dass Ihr Team mitreden und später selbst weiterarbeiten kann.</p>
-        <p data-l="en">Not at all, that's exactly what I'm here for. I start from your workflows, not the technology, and explain everything so your team can follow and carry on independently later.</p></details>
-      <details><summary data-l="de">Was ist mit Datenschutz und dem EU AI Act?</summary><summary data-l="en">What about data protection and the EU AI Act?</summary>
-        <p data-l="de">Beides denke ich von Anfang an mit. Wo nötig, setzen wir auf Lösungen, bei denen Ihre Daten in der EU bleiben, und klären, welche Pflichten der AI Act für Ihren Anwendungsfall mit sich bringt. Eine Rechtsberatung ersetzt das nicht.</p>
-        <p data-l="en">I factor both in from the start. Where needed we choose solutions that keep your data in the EU, and clarify which AI Act obligations apply to your use case. This doesn't replace legal advice.</p></details>
-      <details><summary data-l="de">Mit welchen KI-Modellen arbeiten Sie?</summary><summary data-l="en">Which AI models do you work with?</summary>
-        <p data-l="de">Unter anderem mit Claude, ChatGPT (inklusive Codex) und Gemini. Ich bin an keinen Anbieter gebunden und empfehle das Modell, das für Ihre Aufgabe, Ihr Budget und Ihre Datenschutzanforderungen am besten passt.</p>
-        <p data-l="en">Among others Claude, ChatGPT (including Codex) and Gemini. I'm not tied to any vendor and recommend the model that best fits your task, budget and data protection needs.</p></details>
-      <details><summary data-l="de">Kommen Sie auch an unsere Schule?</summary><summary data-l="en">Do you come to our school?</summary>
-        <p data-l="de">Ja. Ich bin in Wien und Graz vor Ort und komme für Workshops gerne an Schulen in ganz Österreich. Online-Formate sind ebenfalls möglich.</p>
-        <p data-l="en">Yes. I'm based in Vienna and Graz and happy to visit schools across Austria for workshops. Online formats are possible too.</p></details>
+    <h2 data-l="de">Julius Ertle. <em>Co-Founder InnoSchool.</em></h2>
+    <h2 data-l="en">Julius Ertle. <em>Co-founder of InnoSchool.</em></h2>
+    <p class="intro" data-l="de">KI-Verantwortlicher an der FH Campus 02 in Graz. Forscht zu großen Sprachmodellen, denkt Ethik und EU AI Act mit, unabhängig von Anbietern.</p>
+    <p class="intro" data-l="en">AI lead at FH Campus 02 in Graz. Researches large language models, factors in ethics and the EU AI Act, vendor-independent.</p>
+    <div class="chips">
+      <span class="label" data-l="de">Arbeitet mit · zieh mal dran</span><span class="label" data-l="en">Works with · give it a pull</span>
+      <span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Codex</span><span class="chip">Gemini</span><span class="chip">Python</span>
     </div>
   </div>
 </div></section>
@@ -703,10 +465,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     <span class="label" data-l="de">Kontakt</span><span class="label" data-l="en">Contact</span>
     <h2 data-l="de">Wo könnte KI bei Ihnen <em>wirklich helfen</em>?</h2>
     <h2 data-l="en">Where could AI <em>really help</em> you?</h2>
-    <p data-l="de">Ob Schule, Unternehmen oder Initiative: Schreiben Sie mir kurz, worum es geht. Ich melde mich innerhalb von zwei Werktagen und wir vereinbaren ein kostenloses Erstgespräch.</p>
-    <p data-l="en">School, business or initiative, drop me a short note about what you need. I'll reply within two working days and we'll set up a free intro call.</p>
+    <p data-l="de">Kurz schreiben, Antwort in zwei Werktagen.</p>
+    <p data-l="en">Drop a line, reply within two working days.</p>
     <div class="direct">
-      <span class="label" data-l="de">Oder direkt</span><span class="label" data-l="en">Or directly</span>
       <div class="row">
         <span class="email" id="email">ertlejulius@gmail.com</span>
         <button class="btn" id="copy" type="button"><span data-l="de">Kopieren</span><span data-l="en">Copy</span></button>
@@ -718,19 +479,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     </div>
   </div>
   <form class="ask" id="ask" novalidate>
-    <fieldset>
-      <legend data-l="de">Ich interessiere mich für</legend><legend data-l="en">I'm interested in</legend>
-      <div class="seg">
-        <input type="radio" name="topic" id="t-edu" value="Bildung / Workshop" checked><label for="t-edu"><span data-l="de">Workshop für Schule</span><span data-l="en">School workshop</span></label>
-        <input type="radio" name="topic" id="t-sme" value="KMU / Use-Case-Studie"><label for="t-sme"><span data-l="de">Use-Case-Studie für KMU</span><span data-l="en">SME use case study</span></label>
-        <input type="radio" name="topic" id="t-sov" value="KI-Souveränität / Kooperation"><label for="t-sov"><span data-l="de">Kooperation</span><span data-l="en">Partnership</span></label>
-      </div>
-    </fieldset>
     <div class="two">
       <label for="f-name"><span data-l="de">Name</span><span data-l="en">Name</span><input id="f-name" name="name" autocomplete="name" required></label>
       <label for="f-mail"><span data-l="de">E-Mail</span><span data-l="en">Email</span><input id="f-mail" name="mail" type="email" autocomplete="email" required></label>
     </div>
-    <label for="f-org"><span data-l="de">Schule / Unternehmen (optional)</span><span data-l="en">School / company (optional)</span><input id="f-org" name="org" autocomplete="organization"></label>
     <label for="f-msg"><span data-l="de">Worum geht es?</span><span data-l="en">What's it about?</span><textarea id="f-msg" name="msg" required></textarea></label>
     <input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honey">
     <label class="consent" for="f-ok"><input type="checkbox" id="f-ok" name="ok" required>
@@ -778,12 +530,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   });
 
   // Nav border + mobile CTA after the hero
-  const hero = document.getElementById('top'), mcta = document.getElementById('mcta'), contact = document.getElementById('kontakt');
+  const hint = document.querySelector('.scrollhint'), hero = document.getElementById('top'), mcta = document.getElementById('mcta'), contact = document.getElementById('kontakt');
   const onScroll = () => {
     nav.classList.toggle('scrolled', window.scrollY > 10);
     const pastHero = hero.getBoundingClientRect().bottom < 0;
     const atContact = contact.getBoundingClientRect().top < window.innerHeight;
     mcta.classList.toggle('show', pastHero && !atContact);
+    hint.classList.toggle('gone', window.scrollY > 40);
   };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -806,8 +559,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   const TO = 'ertlejulius@gmail.com';
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = form.name.value.trim(), mail = form.mail.value.trim(), org = form.org.value.trim(), msg = form.msg.value.trim();
-    const topic = form.querySelector('input[name="topic"]:checked').value;
+    const name = form.name.value.trim(), mail = form.mail.value.trim(), org = '', msg = form.msg.value.trim();
+    const topic = 'Website';
     if (!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { fstat.textContent = isEn() ? 'Please add your name, a valid email and a short message.' : 'Bitte Name, gültige E-Mail und eine kurze Nachricht eintragen.'; return; }
     if (!form.ok.checked) { fstat.textContent = isEn() ? 'Please tick the consent box.' : 'Bitte die Einwilligung anhaken.'; return; }
     if (form._honey.value) return;
@@ -820,7 +573,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'send failed');
-      form.reset(); form.querySelector('#t-edu').checked = true;
+      form.reset();
       fstat.textContent = isEn() ? 'Thank you! Your enquiry has been sent. I will get back to you shortly.' : 'Danke! Ihre Anfrage ist angekommen. Ich melde mich in Kürze bei Ihnen.';
     } catch (err) {
       const body = `${msg}\n\n${name}\n${mail}${org ? '\n' + org : ''}`;
@@ -835,6 +588,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let W = 0, H = 0, dpr = 1, ink = '#000', hotA = '#550', hotB = '#a80', t = 0, raf = 0, visible = true;
   const mouse = { x: -9999, y: -9999 };
+  let waves = []; // click shockwaves: {x, y, t}
   const readColors = () => {
     const cs = getComputedStyle(document.documentElement);
     ink = cs.getPropertyValue('--field').trim();
@@ -852,6 +606,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     const step = W < 600 ? 22 : 28;
     const len = step * 0.42;
     ctx.lineCap = 'round';
+    const now = performance.now(); waves = waves.filter(w => now - w.t < 1500);
     for (let y = step / 2; y < H; y += step) {
       for (let x = step / 2; x < W; x += step) {
         const a = Math.sin(x * 0.0042 + t * 0.6) * Math.cos(y * 0.0057 - t * 0.45) + 0.5 * Math.sin((x + y) * 0.0021 + t * 0.3);
@@ -859,12 +614,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         const dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy;
         const pull = Math.exp(-d2 / 26000);
         if (pull > 0.01) ang = ang * (1 - pull) + Math.atan2(dy, dx) * pull;
-        const fade = W < 700 ? 0.55 : Math.min(1, Math.max(0.12, (x / W - 0.18) * 1.6));
-        const hot = Math.abs(a) > 1.28 || pull > 0.35;
+        let wave = 0;
+        for (const w of waves) {
+          const age = now - w.t, wx = x - w.x, wy = y - w.y, ring = Math.hypot(wx, wy) - age * 0.75;
+          const k = Math.exp(-(ring * ring) / 1400) * (1 - age / 1500);
+          if (k > wave) { wave = k; if (k > 0.02) ang = ang * (1 - k) + Math.atan2(wy, wx) * k; }
+        }
+        const fade = Math.max(wave, W < 700 ? 0.55 : Math.min(1, Math.max(0.12, (x / W - 0.18) * 1.6)));
+        const hot = Math.abs(a) > 1.28 || pull > 0.35 || wave > 0.3;
         ctx.strokeStyle = hot ? (a > 0 ? hotA : hotB) : ink;
         ctx.globalAlpha = (hot ? 0.9 : 0.24) * fade;
         ctx.lineWidth = hot ? 1.8 : 1;
-        const cx = Math.cos(ang) * len / 2, sy = Math.sin(ang) * len / 2;
+        const ln = len * (1 + wave * 1.4), cx = Math.cos(ang) * ln / 2, sy = Math.sin(ang) * ln / 2;
         ctx.beginPath(); ctx.moveTo(x - cx, y - sy); ctx.lineTo(x + cx, y + sy); ctx.stroke();
       }
     }
@@ -874,6 +635,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   const start = () => { cancelAnimationFrame(raf); if (reduce.matches) { t = 1.3; draw(); } else loop(); };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (reduce.matches) draw(); });
+  hero.addEventListener('pointerdown', e => { if (reduce.matches) return; const r = hero.getBoundingClientRect(); waves.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); });
   hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; if (reduce.matches) draw(); });
   new ResizeObserver(() => { resize(); draw(); }).observe(hero);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); draw(); });
@@ -1127,24 +889,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     async function runHero(u, k) {
       const h = u.el, h1 = first([...h.querySelectorAll('h1')]);
       log(null, '$ build --agents ' + pool.length + ' index.html');
-      const label = first([...h.querySelectorAll('.wrap > .label')]), sub = first([...h.querySelectorAll('.sub')]), lede = first([...h.querySelectorAll('.lede')]);
-      const ctas = h.querySelector('.ctas'), tracks = [...h.querySelectorAll('.track')], metas = [...h.querySelectorAll('.meta > div')];
-      const hl = h.querySelector('.headline');
-      const jobs = [
-        write(k, label, { per: 16, max: 650 }, 'label'),
-        write(k, h1, { per: 32, max: 1500 }, 'h1').then(() => { h1.classList.add('ab-typed'); }),
-        k.wait(500).then(() => write(k, sub, { per: 22, max: 500 })),
-        k.wait(700).then(() => write(k, lede, { per: 6, max: 1300, words: true })),
-        task(k, 'box', async a => { if (!a) return; const b = box(hl); await a.to(k, b.x + b.w * .7, b.y + b.h, 480); a.say('frame'); const f = frame(k, hl, a.cls, '<h1>', 520); log(a, 'scaffold hero grid'); await k.wait(1800); unframe(k, f); }),
-        task(k, 'art', async a => { if (!a) return ctas.classList.add('ab-v'); const btn = ctas.querySelector('.btn'), b = box(btn); await k.wait(600); await a.to(k, b.x + b.w * .55, b.y + b.h * .6, 480); a.say('button'); pop(k, ctas, 360, 'scale(.96)'); await a.click(k); log(a, 'mount CTA'); }),
-        ...tracks.map((t, i) => k.wait(400).then(() => placeBox(k, t, 'drag', i)).then(() => fill(k, t))),
-        ...metas.map(m => k.wait(900).then(() => task(k, 'art', async a => {
-          if (!a) return m.classList.add('ab-v');
-          const b = box(m); await a.to(k, b.x + 6, b.y + b.h - 4, 260); a.say('metric'); pop(k, m); count(k, m.querySelector('b'));
-          await k.wait(200);
-        })))
-      ];
-      await Promise.all(jobs);
+      const label = first([...h.querySelectorAll('.wrap > .label')]), sub = first([...h.querySelectorAll('.sub')]);
+      const ctas = h.querySelector('.ctas'), hl = h.querySelector('.headline');
+      await Promise.all([
+        label && write(k, label, { per: 16, max: 650 }, 'label'),
+        h1 && write(k, h1, { per: 32, max: 1500 }, 'h1').then(() => { h1.classList.add('ab-typed'); }),
+        sub && k.wait(500).then(() => write(k, sub, { per: 22, max: 600 })),
+        hl && task(k, 'box', async a => { if (!a) return; const b = box(hl); await a.to(k, b.x + b.w * .7, b.y + b.h, 480); a.say('frame'); const f = frame(k, hl, a.cls, '<h1>', 520); log(a, 'scaffold hero'); await k.wait(1800); unframe(k, f); }),
+        ctas && task(k, 'art', async a => { if (!a) return ctas.classList.add('ab-v'); const btn = ctas.querySelector('.btn'), b = box(btn); await k.wait(700); await a.to(k, b.x + b.w * .55, b.y + b.h * .6, 480); a.say('button'); pop(k, ctas, 360, 'scale(.96)'); await a.click(k); log(a, 'mount CTA'); })
+      ]);
     }
 
     async function runTrust(u, k) {
@@ -1225,7 +978,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       if (done >= units.length && !allDone) {
         allDone = true; stEl.textContent = 'build complete ✓'; hud.classList.add('done'); log(null, '✓ deployed');
         setTimeout(() => { hud.classList.add('gone'); pool.forEach(a => a.hide()); }, 3200);
-        setTimeout(() => { hud.remove(); layer.remove(); }, 4200);
+        setTimeout(() => hud.remove(), 4200);
       }
     };
     const finish = u => {
@@ -1271,10 +1024,127 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     // Switching language mid-build: finish what is in progress so the other language isn't left half-built.
     ['btn-de', 'btn-en'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => active.forEach(u => cancel(u.k))); });
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) skipAll(); });
+    // Play mode (mouse only): idle agents swarm around the pointer, and rush to wherever you click.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const P = { x: 0, y: 0, t: -1e9, bx: 0, by: 0, bt: -1e9 }, moods = ['watching', 'ready', 'curious', 'listening', 'idle', 'hi', 'thinking'];
+      let playing = false;
+      const at = e => { const o = body.getBoundingClientRect(); return [e.clientX - o.left, e.clientY - o.top]; };
+      const step = now => {
+        const live = now - P.t < 2600, burst = now - P.bt < 700;
+        pool.forEach((a, i) => {
+          if (a.busy) return;
+          if (!live) { if (a.playing) { a.playing = false; a.hide(); a.say(''); } return; }
+          if (!a.playing) { a.playing = true; clearTimeout(a.idle); if (a.x === null || !a.el.classList.contains('on') || Math.abs(a.y - P.y) > innerHeight) a.place(P.x + (i % 2 ? 120 : -120), P.y + 80); }
+          a.show();
+          const ang = i / pool.length * Math.PI * 2 + now / 1700, r = burst ? 20 + i * 3 : 70 + 12 * Math.sin(now / 480 + i);
+          const tx = (burst ? P.bx : P.x) + Math.cos(ang) * r, ty = (burst ? P.by : P.y) + Math.sin(ang) * r * .75;
+          const f = burst ? .2 : .06 + i * .006;
+          a.place(a.x + (tx - a.x) * f, a.y + (ty - a.y) * f);
+          const m = burst ? 'on it' : moods[i % moods.length];
+          if (a.msg.textContent !== ' · ' + m) a.say(m);
+        });
+        if (live) requestAnimationFrame(step); else playing = false;
+      };
+      const wake = () => { if (!playing) { playing = true; requestAnimationFrame(step); } };
+      addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; [P.x, P.y] = at(e); P.t = performance.now(); wake(); }, { passive: true });
+      addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse') return;
+        [P.bx, P.by] = at(e); P.x = P.bx; P.y = P.by; P.t = P.bt = performance.now(); wake();
+        const r = document.createElement('i'); r.className = 'ab-ring a2'; r.style.left = P.bx + 'px'; r.style.top = P.by + 'px'; layer.appendChild(r);
+        r.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(2.4)', opacity: 0 }], { duration: 650, easing: 'ease-out' }).finished.then(() => r.remove(), () => r.remove());
+      }, { passive: true });
+    }
     status(); check();
   } catch (e) {
     root.classList.remove('ab');
   }
+})();
+</script>
+<script>
+// Interactive extras: tilt + spotlight cards, magnetic buttons, decoding text on hover, throwable chips.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (fine) document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--ry', ((px - .5) * 12).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((.5 - py) * 12).toFixed(2) + 'deg');
+      el.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      el.classList.add('hot');
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('hot'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+  });
+
+  // Buttons lean towards the pointer when it comes close.
+  if (fine) {
+    const mags = [...document.querySelectorAll('.btn, .nav-cta')];
+    let px = -1e4, py = -1e4, q = 0;
+    const pull = () => {
+      q = 0;
+      for (const el of mags) {
+        const r = el.getBoundingClientRect(); if (!r.width) continue;
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = px - cx, dy = py - cy;
+        const reach = Math.max(r.width, r.height) * .5 + 70, d = Math.hypot(dx, dy);
+        el.style.translate = d < reach ? `${(dx * .28).toFixed(1)}px ${(dy * .38).toFixed(1)}px` : '';
+      }
+    };
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!q) q = requestAnimationFrame(pull); }, { passive: true });
+  }
+
+  // Decoding text: a short wave of random glyphs runs through the text, so line breaks barely move.
+  const G = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789#%&*+=<>/';
+  const decode = el => {
+    if (el.dataset.dec || el.querySelector('.ab-ghost, .ab-caret') || el.style.minWidth) return;
+    const parts = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) if (n.data.trim()) parts.push({ nd: n, s: n.data });
+    const total = parts.reduce((s, p) => s + p.s.length, 0); if (!total) return;
+    el.dataset.dec = '1';
+    const dur = Math.min(900, 250 + total * 12), t0 = performance.now(), win = 5;
+    const f = now => {
+      const p = Math.min(1, (now - t0) / dur), head = Math.floor(p * (total + win));
+      let off = 0;
+      for (const pt of parts) {
+        let out = '';
+        for (let i = 0; i < pt.s.length; i++) {
+          const g = off + i, ch = pt.s[i];
+          out += (g >= head - win && g < head && ch !== ' ' && p < 1) ? G[(Math.random() * G.length) | 0] : ch;
+        }
+        pt.nd.data = out; off += pt.s.length;
+      }
+      if (p < 1) requestAnimationFrame(f); else { parts.forEach(pt => { pt.nd.data = pt.s; }); delete el.dataset.dec; }
+    };
+    requestAnimationFrame(f);
+  };
+  if (fine) document.querySelectorAll('h2, .svc h3, .n, .mark, .contact .email').forEach(el => el.addEventListener('pointerenter', () => decode(el)));
+
+  // Chips can be grabbed and thrown; they spring back home.
+  document.querySelectorAll('.chip').forEach(el => {
+    let id = null, sx = 0, sy = 0, dx = 0, dy = 0, vx = 0, lx = 0, lt = 0, vy = 0, ly = 0;
+    el.addEventListener('pointerdown', e => {
+      id = e.pointerId; el.setPointerCapture(id); el.getAnimations().forEach(a => a.cancel());
+      sx = e.clientX; sy = e.clientY; dx = dy = vx = vy = 0; lx = e.clientX; ly = e.clientY; lt = performance.now();
+      el.classList.add('held');
+    });
+    el.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      dx = e.clientX - sx; dy = e.clientY - sy;
+      const now = performance.now(), dt = Math.max(8, now - lt);
+      vx = (e.clientX - lx) / dt; vy = (e.clientY - ly) / dt; lx = e.clientX; ly = e.clientY; lt = now;
+      el.style.translate = `${dx}px ${dy}px`; el.style.rotate = `${Math.max(-30, Math.min(30, vx * 14)).toFixed(1)}deg`;
+    });
+    const up = e => {
+      if (e.pointerId !== id) return; id = null; el.classList.remove('held');
+      const rot = el.style.rotate || '0deg', fx = dx + vx * 180, fy = dy + vy * 180;
+      el.style.translate = ''; el.style.rotate = '';
+      el.animate([
+        { translate: `${dx}px ${dy}px`, rotate: rot },
+        { translate: `${fx.toFixed(1)}px ${fy.toFixed(1)}px`, rotate: `${Math.max(-60, Math.min(60, vx * 40)).toFixed(1)}deg`, offset: .28 },
+        { translate: '0px 0px', rotate: '0deg' }
+      ], { duration: 1000, easing: 'cubic-bezier(.3,1.35,.5,1)' });
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
 })();
 </script>
 </body>
