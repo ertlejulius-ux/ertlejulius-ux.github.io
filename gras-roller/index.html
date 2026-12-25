@@ -182,6 +182,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #tasten{font:14px/1.45 Tipp,serif;color:#5d5348;margin-top:14px}
 @media (min-aspect-ratio:5/4) and (max-height:520px){#start .zettel{margin-top:0;padding-top:12px;padding-bottom:10px}#start h1{font-size:46px;margin:0 0 8px}#start p{font-size:15px;line-height:1.3}}
 @media (prefers-reduced-motion:reduce){.btn,#combo,#toast{transition:none}}
+/* Handy quer: Titel in einer Zeile, Menükarten zu zweit, damit alles ohne Scrollen passt */
+@media (min-aspect-ratio:5/4) and (max-height:520px){#start.menue h1{font-size:36px;white-space:nowrap;margin-bottom:8px}#start.menue .zettel{margin-top:0;width:min(64vw,600px);max-width:none}#modes .seite[data-s=haupt]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}#modes .seite[data-s=haupt] .karte{margin:0;padding:9px 12px 8px}#modes .seite[data-s=haupt] .karte b{font-size:23px}#modes .seite[data-s=haupt] .karte span{font-size:16px;line-height:1.12;margin-top:3px}#modes .seite[data-s=haupt] .k5{grid-column:1/-1}#modes .seite[data-s=haupt]:not([hidden]){margin-top:7px}#mFilme{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:6px}#mFilme .folge{margin:0;font-size:19px;padding:8px 12px 6px}#start.menue #modes .folge span{font-size:19px}#modes h2{font-size:32px;margin:0 0 4px}#modes .zur{min-height:46px;margin-top:10px}#start.menue #warn{margin:6px 0 0;font-size:13.5px}#start.menue #fuss{margin-top:8px}}
 </style>
 </head>
 <body>
