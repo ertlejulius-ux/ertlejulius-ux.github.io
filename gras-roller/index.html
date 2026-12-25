@@ -307,7 +307,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 <script type="module">
 // Das Spiel liegt verschlüsselt in app.bin. Erst der richtige Code macht es lesbar.
 const T=document.querySelector("#tor"),C=T.querySelector("input"),P=T.querySelector("p");
-const daten=fetch("app.bin?639f7184").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});daten.catch(()=>{});
+const daten=fetch("app.bin?970212a5").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});daten.catch(()=>{});
 const auf=async c=>{const b=new Uint8Array(await daten),k=await crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]),s=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b.slice(0,16),iterations:200000},k,{name:"AES-GCM",length:256},false,["decrypt"]);let d;try{d=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},s,b.slice(28))}catch{return false}
  const js=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("gzip"))).blob();T.hidden=true;try{localStorage.setItem("gr_code",c)}catch{}import(URL.createObjectURL(new Blob([js],{type:"text/javascript"}))).catch(e=>{console.error(e);const l=document.querySelector("#lt");if(l)l.textContent="Das hat nicht geklappt. Lade die Seite neu."});return true};
 let alt="";try{alt=localStorage.getItem("gr_code")||""}catch{}
