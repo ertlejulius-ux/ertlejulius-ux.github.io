@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#b98f5f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>GRAS ROLLER – Perfect Roll (18+)</title>
+<title>Privat (18+)</title>
 <meta name="description" content="Joints von Hand rollen, Schritt für Schritt, in fotorealistischem 3D. Für Handy und PC, mit Reggae. Nur für Erwachsene ab 18.">
 <meta name="rating" content="adult"><meta name="robots" content="noindex">
 <link rel="canonical" href="https://ertlejulius-ux.github.io/gras-roller/">
@@ -85,6 +85,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #pop{position:fixed;left:50%;top:25%;width:272px;margin-left:-136px;padding:19px 14px 15px;text-align:center;pointer-events:none;opacity:0}
 #pop b{display:inline-block;font:46px/1 Shrikhand,serif;color:var(--signal);border:4px solid currentColor;border-radius:7px;padding:9px 15px 5px;-webkit-mask:var(--tS) 0 0/190px;mask:var(--tS) 0 0/190px;font-weight:400}#pop.gut b{color:var(--kuli)}
 #pop span{display:block;font:26px/1 Filzer,Kuli,cursive;margin-top:10px}
+#modes .seite[hidden]{display:none}#modes h2{font:40px/1 Filzer,Kuli,cursive;font-weight:400;color:var(--signal);margin:2px 0 8px}#start.menue h1{font-size:clamp(40px,12.5vw,64px);margin-bottom:12px}#start.menue h1 br{display:none}#start.menue .wrap>.zettel>p:not(#warn):not(#fuss),#start.menue #stats{display:none}#start.menue .zettel{margin-top:15vh}
+.karte{display:block;width:100%;text-align:left;margin:0 0 10px;padding:13px 16px 11px;border:0;border-left:9px solid var(--f);border-radius:1px;background:var(--papier) var(--tP);color:var(--tinte);box-shadow:0 3px 7px rgba(30,15,3,.42);cursor:pointer}.karte b{display:block;font:600 27px/1 Praege,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--f)}.karte span{display:block;font:18px/1.2 Kuli,cursive;margin:5px 0 0;text-align:left}.karte:nth-child(odd){transform:rotate(-.5deg)}.karte:nth-child(even){transform:rotate(.45deg)}.karte:active,.folge:active{transform:translateY(1px) scale(.985)}
+.k1{--f:#1d5539}.k2{--f:#b0471c}.k3{--f:#263f96}.k4{--f:#7a2f55}.k5{--f:#c22a1c}
+.folge{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:10px 14px 8px;border:0;border-radius:1px;background:var(--papier) var(--tP);color:var(--tinte);font:21px/1.15 Kuli,cursive;box-shadow:0 2px 5px rgba(30,15,3,.4);cursor:pointer}.folge b{font:600 26px/1 Praege,sans-serif;color:var(--kuli)}.folge span{flex:1}.folge em{font:17px/1 Filzer,cursive;color:var(--signal)}.folge.dran{outline:3px solid var(--kuli)}
+#mTrips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;justify-items:center}#start #modes .seite span{margin-top:0}#start #modes .karte span,#start #modes .folge span{text-align:left}#start #modes .karte span{margin-top:4px}#start #modes .folge span{font-size:21px}#shCard .reihe{gap:6px}#shCard .reihe .btn{font-size:clamp(14px,4.2vw,17px);letter-spacing:.02em;padding:4px 2px 2px}#shCard .reihe #shGo{flex:1.35}#modes .zur{width:100%;min-height:50px;margin-top:14px;font-size:21px}#modes .seite .reihe span{margin-top:6px}
+#tor{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#b98f5f var(--tK);padding:24px}#tor[hidden]{display:none}#tor label{font:30px/1 Filzer,Kuli,cursive;color:var(--tinte)}#tor input{width:min(80vw,320px);padding:14px;font:24px/1 Tipp,monospace;text-align:center;border:0;border-bottom:4px solid var(--tinte);border-radius:1px;background:var(--papier);color:var(--tinte);-webkit-user-select:text;user-select:text;outline-offset:4px}#tor .btn{width:min(80vw,320px)}#tor p{min-height:26px;margin:0;font:21px/1.2 Kuli,cursive;color:#7d150b}
+#start #warn{font-size:14.5px;line-height:1.3;margin:14px 0 2px;opacity:.82}
 #toast{position:fixed;left:50%;top:38%;max-width:88vw;padding:11px 24px 9px;font:21px/1.15 Filzer,Kuli,cursive;text-align:center;background:rgba(232,212,158,.95) var(--tP);background-blend-mode:multiply;opacity:0;transform:translateX(-50%) rotate(-1.2deg);transition:opacity .2s;pointer-events:none;clip-path:polygon(0 0,1% 12%,0 25%,1% 38%,0 50%,1% 62%,0 75%,1% 88%,0 100%,100% 100%,99% 88%,100% 75%,99% 62%,100% 50%,99% 38%,100% 25%,99% 12%,100% 0)}
 /* Vollbild */
 .ov{position:fixed;inset:0;display:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.ov.on{display:block}
@@ -178,6 +185,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 </style>
 </head>
 <body>
+<form id="tor" hidden><label for="torC">Code?</label><input id="torC" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Rein</button><p role="alert"></p></form>
 <canvas id="c" aria-label="Spielfläche"></canvas>
 <div id="lens"></div><div id="flash"></div>
 <canvas id="gd"></canvas>
@@ -207,12 +215,23 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 </section>
 
 <section id="start" class="ov on"><div class="wrap"><div class="zettel kraft">
-  <h1>Gras<br>Roller</h1>
+  <h1>Gras <br>Roller</h1>
   <p>Vom Grinder bis zur Glut, alles von Hand. Nur für Erwachsene ab&nbsp;18.</p>
   <div id="stats"></div>
   <div id="gate"><button class="btn" id="bStart">Ich bin über 18</button></div>
-  <div id="modes" class="reihe" style="display:none"><div><button class="btn gr" id="bChill">Chillen</button><span>ohne Zeit und Punkte</span></div><div><button class="btn" id="bChal">Challenge</button><span>mit Uhr und Punkten</span></div></div>
-  <button class="btn bl" id="bSpiele" style="display:none">Spieleabend, 1 bis 4 Leute</button>
+  <div id="modes" style="display:none">
+    <div class="seite" data-s="haupt">
+      <button class="karte k1" data-zu="rollen"><b>Joint rollen</b><span>Der Simulator. Vom Grinder bis zur Glut.</span></button>
+      <button class="karte k2" id="mWelt"><b>Restwelt</b><span>Offene Welt. Als Tier über Land, durch Luft und Meer.</span></button>
+      <button class="karte k3" data-zu="filme"><b>Kuno erklärt</b><span>Sechs Filme zum Anschauen und Eingreifen.</span></button>
+      <button class="karte k4" data-zu="trips"><b>Trips</b><span>Nur gucken und mit dem Finger rühren.</span></button>
+      <button class="karte k5" id="bSpiele"><b>Spieleabend</b><span>Minispiele für 1 bis 4 Leute.</span></button>
+    </div>
+    <div class="seite" data-s="rollen" hidden><h2>Joint rollen</h2><div class="reihe"><div><button class="btn gr" id="bChill">Chillen</button><span>ohne Zeit und Punkte</span></div><div><button class="btn" id="bChal">Challenge</button><span>mit Uhr und Punkten</span></div></div><button class="btn sw zur" data-zu="haupt">Zurück</button></div>
+    <div class="seite" data-s="filme" hidden><h2>Kuno erklärt</h2><p>Am besten der Reihe nach. Ton an.</p><div id="mFilme"></div><button class="btn sw zur" data-zu="haupt">Zurück</button></div>
+    <div class="seite" data-s="trips" hidden><h2>Trips</h2><div id="mTrips"></div><button class="btn sw zur" data-zu="haupt">Zurück</button></div>
+  </div>
+  <p id="warn">Die Trips bewegen sich stark und wechseln schnell die Farben. Nichts für dich, wenn du Fotoepilepsie hast.</p>
   <p id="fuss"><a href="/impressum.html">Impressum</a> <a href="/datenschutz.html">Datenschutz</a> <a href="quellen.html">Bildquellen</a></p>
 </div></div></section>
 
@@ -220,7 +239,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <div id="kasten"><div id="chips" role="tablist" aria-label="Fächer"></div></div>
   <div id="shCard"><div id="karte">
     <div id="kKopf"><div id="shName"></div><div id="shCat"></div></div><div id="shText"></div><div id="shBars"></div>
-  </div><div class="reihe"><button class="btn sw" id="shMode"></button><button class="btn bl" id="shNext"></button><button class="btn" id="shGo">Losrollen</button></div></div>
+  </div><div class="reihe"><button class="btn sw zumMenue">Menü</button><button class="btn sw" id="shMode"></button><button class="btn bl" id="shNext"></button><button class="btn" id="shGo">Losrollen</button></div></div>
 </section>
 
 <section id="fail" class="ov"><div class="wrap"><div class="zettel"><div class="tape"></div>
@@ -230,14 +249,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 
 <section id="pause" class="ov"><div class="wrap"><div class="zettel"><div class="tape"></div>
   <h2>Kurz Pause</h2>
-  <button class="btn" id="bWeiter">Weiter rollen</button><div class="doppel"><button class="btn sw" id="bMus"></button><button class="btn sw" id="bSfx"></button></div><button class="btn sw" id="bOptP">Einstellungen</button><button class="btn gr" id="bVoll">Vollbild</button><button class="btn bl" id="bRegal">Zurück ans Regal</button>
+  <button class="btn" id="bWeiter">Weiter rollen</button><div class="doppel"><button class="btn sw" id="bMus"></button><button class="btn sw" id="bSfx"></button></div><button class="btn sw" id="bOptP">Einstellungen</button><button class="btn gr" id="bVoll">Vollbild</button><button class="btn bl" id="bRegal">Zurück ans Regal</button><button class="btn sw zumMenue">Hauptmenü</button>
   <p id="tasten">Leertaste halten statt Maustaste, Esc Pause, M Musik, N Sound, E Einstellungen, F Vollbild. Im Regal: Pfeiltasten oder Mausrad, Enter zum Losrollen.</p>
 </div></div></section>
 
 <section id="end" class="ov"><div class="wrap">
   <div id="oben"><div class="pol"><div class="tape"></div><canvas id="photo" width="640" height="640"></canvas><p id="pcap"></p></div><div id="grade"></div></div>
   <div id="liste" class="zettel"><div id="summe"><div><div id="hiLab"></div><div id="eScore">0</div></div><div id="eMeta"></div></div><div id="rows"></div><div id="unlock"></div></div>
-  <div class="reihe knopf zwei"><button class="btn gr" id="bTrip">Nochmal trippen</button><button class="btn sw" id="bSpiele2">Minispiele</button></div>
+  <button class="btn sw zumMenue" style="width:100%;margin-top:18px">Hauptmenü</button><div class="reihe knopf zwei"><button class="btn gr" id="bTrip">Nochmal trippen</button><button class="btn sw" id="bSpiele2">Minispiele</button></div>
   <div class="reihe knopf"><button class="btn bl" id="bShare">Teilen</button><button class="btn bl" id="bMode">Regal</button><button class="btn" id="bAgain">Nochmal</button></div>
 </div></section>
 
@@ -282,5 +301,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 <div id="load"><strong>Gras<br>Roller</strong><div id="lbar"><b id="lb"></b></div><div id="lt">Tisch wird gedeckt …</div></div>
 
 <script>window.GRA="bilder/"</script>
-<script type="module" src="app.js?821670d7"></script>
+<script type="module">
+// Das Spiel liegt verschlüsselt in app.bin. Erst der richtige Code macht es lesbar.
+const T=document.querySelector("#tor"),C=T.querySelector("input"),P=T.querySelector("p");
+const daten=fetch("app.bin?ad02d595").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});daten.catch(()=>{});
+const auf=async c=>{const b=new Uint8Array(await daten),k=await crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]),s=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b.slice(0,16),iterations:200000},k,{name:"AES-GCM",length:256},false,["decrypt"]);let d;try{d=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},s,b.slice(28))}catch{return false}
+ const js=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("gzip"))).blob();T.hidden=true;try{localStorage.setItem("gr_code",c)}catch{}import(URL.createObjectURL(new Blob([js],{type:"text/javascript"})));return true};
+let alt="";try{alt=localStorage.getItem("gr_code")||""}catch{}
+const frag=()=>{T.hidden=false;C.focus()};
+if(alt)auf(alt).then(o=>o||frag()).catch(()=>{frag();P.textContent="Laden hat nicht geklappt. Lade die Seite neu."});else frag();
+T.onsubmit=async e=>{e.preventDefault();P.textContent="Moment …";try{if(!await auf(C.value.trim().toLowerCase())){P.textContent="Das ist er nicht.";C.select()}}catch{P.textContent="Laden hat nicht geklappt. Lade die Seite neu."}};
+</script>
 </body></html>
